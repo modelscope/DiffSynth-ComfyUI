@@ -42,6 +42,8 @@ PIPELINE_REGISTRY = {
         PipelineMeta("MiniMaxH3Image", "MiniMax H3 Image", "diffsynth.pipelines.minimax_h3_image.MiniMaxH3ImagePipeline", "image"),
         PipelineMeta("Flux3", "FLUX.3", "diffsynth.pipelines.flux3_image.Flux3ImagePipeline", "image"),
         PipelineMeta("Fibo", "Fibo 2.0", "diffsynth.pipelines.fibo.FiboPipeline", "image"),
+        PipelineMeta("HiUni", "HiUni", "diffsynth.pipelines.hiuni.HiUniPipeline", "image"),
+        PipelineMeta("MingImage", "Ming-Image", "diffsynth.pipelines.ming_image.MingImagePipeline", "image"),
     ]
 }
 

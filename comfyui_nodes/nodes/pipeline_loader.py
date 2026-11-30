@@ -32,7 +32,7 @@ def generate_loader_nodes(pipeline_registry=PIPELINE_REGISTRY):
         param_names = [name for name, _, _ in extra_params]
 
         def execute(self, model_configs, torch_dtype="bfloat16", device="cuda",
-                    vram_limit=0.0, _type_name=type_name, _param_names=param_names, **kwargs):
+                    vram_limit=None, _type_name=type_name, _param_names=param_names, **kwargs):
             cls = get_pipeline_class(_type_name)
             call_kwargs = {
                 "torch_dtype": _dtype(torch_dtype),

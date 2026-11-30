@@ -104,9 +104,11 @@ All workflow JSON files are in [example_workflows/](example_workflows/). Both `g
 | FLUX.2 | [Dev](example_workflows/general_flux2_dev.json) · [Klein 4B](example_workflows/general_flux2_klein_4b.json) · [Klein 9B](example_workflows/general_flux2_klein_9b.json) |
 | FLUX.3 | [Klein](example_workflows/general_flux3_klein.json) · [EntroPack](example_workflows/general_flux3_entropack.json) |
 | HiDream O1 | [Image](example_workflows/general_hidream_o1_image.json) |
+| HiUni | [Text-to-Image](example_workflows/general_hiuni.json) |
 | Ideogram 4 | [FP8](example_workflows/general_ideogram4_fp8.json) |
 | JoyAI Image | [Edit](example_workflows/general_joyai_image_edit.json) |
 | Krea 2 | [Raw](example_workflows/general_krea2_raw.json) · [Turbo](example_workflows/general_krea2_turbo.json) |
+| Ming-Image-0.2-Design | [Text-to-Image](example_workflows/general_ming_image_0_2_design.json) |
 | MiniMax H3 Image | [Text-to-Image](example_workflows/general_minimax_h3_image.json) · [Edit](example_workflows/general_minimax_h3_image_edit.json) · [EntroPack](example_workflows/featured_minimax_h3_image_entropack.json) |
 | MOSS Image | [Base](example_workflows/general_moss_image_base.json) · [SFT](example_workflows/general_moss_image_sft.json) |
 | Qwen Image | [Standard](example_workflows/general_qwen_image.json) · [2512](example_workflows/general_qwen_image_2512.json) · [Edit](example_workflows/general_qwen_image_edit.json) · [Edit 2511 Lightning](example_workflows/featured_qwen_image_edit_2511_lightning.json) |
