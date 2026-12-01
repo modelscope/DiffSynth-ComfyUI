@@ -1,1 +1,1 @@
-diffsynth
+diffsynth>=2.2.4

@@ -1,8 +1,8 @@
 [project]
 name = "diffsynth-studio-comfyui"
 description = "A ComfyUI custom node plugin for DiffSynth-Studio: model configuration, VRAM management, quantization, LoRA and inference pipelines for node-based image, video and audio generation and editing."
-version = "1.0.8"
-dependencies = ["diffsynth>=2.1.9"]
+version = "1.0.9"
+dependencies = ["diffsynth>=2.2.4"]
 license = "Apache-2.0"
 requires-python = ">=3.10.1"
 

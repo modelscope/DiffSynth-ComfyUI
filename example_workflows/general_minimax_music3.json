@@ -1,11 +1,29 @@
 {
-  "last_node_id": 13,
+  "last_node_id": 14,
   "last_link_id": 16,
   "nodes": [
+    {
+      "id": 14,
+      "type": "MarkdownNote",
+      "pos": [20, 0],
+      "size": [600, 170],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Getting Started",
+      "properties": {},
+      "widgets_values": [
+        "## This workflow requires the **DiffSynth-ComfyUI** custom node pack.\n\n 1. Open ComfyUI Manager, search for **DiffSynth-ComfyUI**, and click **Install** or **Update**.\n 2. Restart ComfyUI and reopen this workflow.\n 3. Enter a prompt in the **MiniMax Music 3 Inference** node and click **Run**.\n\n### [Installation guide](https://github.com/modelscope/DiffSynth-ComfyUI#installation) · [Quick start](https://github.com/modelscope/DiffSynth-ComfyUI#quick-start)"
+      ],
+      "color": "#354d69",
+      "bgcolor": "#1d2a3a"
+    },
 {
       "id": 1,
       "type": "DiffSynthVRAMConfig",
-      "pos": [20, 20],
+      "pos": [20, 310],
       "size": {"0": 280, "1": 180},
       "flags": {},
       "order": 0,
@@ -20,7 +38,7 @@
 {
       "id": 2,
       "type": "DiffSynthModelConfig",
-      "pos": [420, 20],
+      "pos": [420, 310],
       "size": {"0": 320, "1": 150},
       "flags": {},
       "order": 3,
@@ -38,7 +56,7 @@
 {
       "id": 3,
       "type": "DiffSynthModelConfig",
-      "pos": [420, 230],
+      "pos": [420, 520],
       "size": {"0": 320, "1": 150},
       "flags": {},
       "order": 4,
@@ -56,7 +74,7 @@
 {
       "id": 4,
       "type": "DiffSynthModelConfig",
-      "pos": [420, 440],
+      "pos": [420, 730],
       "size": {"0": 320, "1": 150},
       "flags": {},
       "order": 5,
@@ -74,7 +92,7 @@
 {
       "id": 5,
       "type": "DiffSynthModelConfig",
-      "pos": [420, 650],
+      "pos": [420, 940],
       "size": {"0": 320, "1": 150},
       "flags": {},
       "order": 6,
@@ -92,7 +110,7 @@
 {
       "id": 6,
       "type": "DiffSynthModelConfig",
-      "pos": [420, 860],
+      "pos": [420, 1150],
       "size": {"0": 320, "1": 150},
       "flags": {},
       "order": 7,
@@ -110,7 +128,7 @@
 {
       "id": 7,
       "type": "DiffSynthMergeModelConfigs",
-      "pos": [800, 20],
+      "pos": [800, 310],
       "size": {"0": 280, "1": 150},
       "flags": {},
       "order": 9,
@@ -132,7 +150,7 @@
 {
       "id": 8,
       "type": "DiffSynthModelConfig",
-      "pos": [1140, 20],
+      "pos": [1140, 310],
       "size": {"0": 320, "1": 150},
       "flags": {},
       "order": 1,
@@ -150,7 +168,7 @@
 {
       "id": 10,
       "type": "DiffSynthVRAMLimit",
-      "pos": [20, 300],
+      "pos": [20, 590],
       "size": {"0": 240, "1": 100},
       "flags": {},
       "order": 2,
@@ -165,7 +183,7 @@
 {
       "id": 11,
       "type": "DiffSynthMiniMaxMusic3Loader",
-      "pos": [1560, 20],
+      "pos": [1560, 310],
       "size": {"0": 340, "1": 200},
       "flags": {},
       "order": 10,
@@ -185,7 +203,7 @@
 {
       "id": 12,
       "type": "DiffSynthMiniMaxMusic3Inference",
-      "pos": [2000, 20],
+      "pos": [2000, 310],
       "size": {"0": 380, "1": 420},
       "flags": {},
       "order": 11,
@@ -208,7 +226,7 @@
 {
       "id": 13,
       "type": "SaveAudio",
-      "pos": [2440, 20],
+      "pos": [2440, 310],
       "size": {"0": 300, "1": 120},
       "flags": {},
       "order": 12,
@@ -239,10 +257,10 @@
     [16, 12, 0, 13, 0, "AUDIO"]
   ],
   "groups": [
-    {"title": "VRAM/Quantization Config", "bounding": [0, -70, 320, 490], "color": "#88aACC", "font_size": 24, "flags": {}},
-    {"title": "Model Config", "bounding": [400, -70, 1080, 1100], "color": "#CC88AA", "font_size": 24, "flags": {}},
-    {"title": "Loader", "bounding": [1540, -70, 380, 310], "color": "#aACC88", "font_size": 24, "flags": {}},
-    {"title": "Inference", "bounding": [1980, -70, 780, 530], "color": "#CCAA88", "font_size": 24, "flags": {}}
+    {"title": "VRAM/Quantization Config", "bounding": [0, 220, 320, 490], "color": "#88aACC", "font_size": 24, "flags": {}},
+    {"title": "Model Config", "bounding": [400, 220, 1080, 1100], "color": "#CC88AA", "font_size": 24, "flags": {}},
+    {"title": "Loader", "bounding": [1540, 220, 380, 310], "color": "#aACC88", "font_size": 24, "flags": {}},
+    {"title": "Inference", "bounding": [1980, 220, 780, 530], "color": "#CCAA88", "font_size": 24, "flags": {}}
   ],
   "config": {},
   "extra": {},
