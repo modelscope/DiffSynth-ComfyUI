@@ -1,5 +1,5 @@
 {
-  "last_node_id": 11,
+  "last_node_id": 12,
   "last_link_id": 10,
   "nodes": [
 {
@@ -12,7 +12,7 @@
       "mode": 0,
       "inputs": [],
       "outputs": [
-        {"name": "vram_config", "type": "DIFFSYNTH_VRAM_CONFIG", "links": [1, 2], "slot_index": 0}
+        {"name": "vram_config", "type": "DIFFSYNTH_VRAM_CONFIG", "links": [1], "slot_index": 0}
       ],
       "properties": {"Node name for S&R": "DiffSynthVRAMConfig"},
       "widgets_values": ["cpu", "bfloat16", "cpu", "bfloat16", "cuda", "bfloat16", "cuda", "bfloat16"]
@@ -187,11 +187,26 @@
       "outputs": [],
       "properties": {"Node name for S&R": "SaveAudio"},
       "widgets_values": ["DiffSynth/general_yue2"]
+    },
+{
+      "id": 12,
+      "type": "DiffSynthVRAMConfig",
+      "pos": [20, 220],
+      "size": {"0": 280, "1": 180},
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "vram_config", "type": "DIFFSYNTH_VRAM_CONFIG", "links": [2], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "DiffSynthVRAMConfig"},
+      "widgets_values": ["cpu", "float32", "cuda", "float32", "cuda", "float32", "cuda", "float32"]
     }
   ],
   "links": [
     [1, 1, 0, 2, 0, "DIFFSYNTH_VRAM_CONFIG"],
-    [2, 1, 0, 3, 0, "DIFFSYNTH_VRAM_CONFIG"],
+    [2, 12, 0, 3, 0, "DIFFSYNTH_VRAM_CONFIG"],
     [3, 2, 0, 5, 0, "DIFFSYNTH_MODEL_CONFIG"],
     [4, 3, 0, 5, 1, "DIFFSYNTH_MODEL_CONFIG"],
     [5, 6, 0, 9, 1, "DIFFSYNTH_MODEL_CONFIG"],

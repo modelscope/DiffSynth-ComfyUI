@@ -1,11 +1,14 @@
 import inspect
 import json
-from typing import get_args, get_origin
+import types
+from typing import Union, get_args, get_origin
 import numpy as np
 import torch
+from comfy_execution.graph_utils import ExecutionBlocker
 from PIL import Image
+from .. import stage_store
 from ..pipeline_registry import PIPELINE_REGISTRY, get_pipeline_class
-from ..signature_parser import parse_call_signature, _is_image, _is_image_list, _tuple_annotation, _list_annotation, _REQUIRED_INPUTS
+from ..signature_parser import parse_call_signature, _is_image_list, _tuple_annotation, _list_annotation, _REQUIRED_INPUTS
 from ..type_defs import PIPE
 
 
@@ -125,15 +128,27 @@ def _to_reference_list(value):
                      f"an audio, or a list of reference dicts.")
 
 
+def _image_kind(annotation):
+    members = get_args(annotation) if get_origin(annotation) in (Union, types.UnionType) else (annotation,)
+    kind = None
+    for member in members:
+        if member is Image.Image:
+            kind = kind or "single"
+        elif _is_image_list(member):
+            kind = "list"
+    return kind
+
+
 def _convert_param(name, value, annotation):
     if value is None:
         return None
 
     if _is_reference_list(annotation):
         return _to_reference_list(value)
-    if _is_image_list(annotation):
+    kind = _image_kind(annotation)
+    if kind == "list":
         return _to_pil_list(value)
-    if annotation is Image.Image:
+    if kind == "single":
         return _to_pil(value)
 
     tuple_elem = _tuple_annotation(annotation)
@@ -148,7 +163,7 @@ def _convert_param(name, value, annotation):
 
 
 def _parameter_needs_conversion(annotation):
-    if _is_image(annotation):
+    if _image_kind(annotation) is not None:
         return True
     if _is_reference_list(annotation):
         return True
@@ -220,14 +235,30 @@ def _convert_output(value, output_type, sample_rate=DEFAULT_AUDIO_SAMPLE_RATE):
     return value
 
 
+def _waits_for_another_stage(prompt, unique_id, dynamic_prompt):
+    if stage_store is None:
+        return False
+    stages = stage_store.gate_stages(prompt, unique_id)
+    return bool(stages) and stage_store.first_open_stage(prompt, dynamic_prompt) not in stages
+
+
 def generate_inference_nodes():
     nodes = {}
     for type_name, meta in PIPELINE_REGISTRY.items():
         required, optional = parse_call_signature(get_pipeline_class(type_name), type_name)
         required = {"pipe": (PIPE,)} | required
+        return_types = ("IMAGE",) if meta.output_type in ("image", "video") else (("AUDIO",) if meta.output_type == "audio" else ("IMAGE", "AUDIO"))
+        return_names = ("image",) if meta.output_type == "image" else (("video",) if meta.output_type == "video" else (("audio",) if meta.output_type == "audio" else ("video", "audio")))
 
-        def execute(self, _meta=meta, **kwargs):
+        def execute(self, _meta=meta, _held=(ExecutionBlocker(None),) * len(return_types), **kwargs):
+            graph = kwargs.pop("graph", None)
+            unique_id = kwargs.pop("unique_id", None)
+            dynamic_prompt = kwargs.pop("dynamic_prompt", None)
+            if _waits_for_another_stage(graph, unique_id, dynamic_prompt):
+                return _held
             pipe = kwargs.pop("pipe")
+            if pipe is None:
+                return _held
             sig_params = inspect.signature(pipe.__call__).parameters
 
             call_kwargs = {}
@@ -256,14 +287,15 @@ def generate_inference_nodes():
             return (_convert_output(result, _meta.output_type, sample_rate),)
 
         def input_types(cls, _required=required, _optional=optional):
-            return {"required": _required, "optional": _optional}
+            return {"required": _required, "optional": _optional,
+                    "hidden": {"unique_id": "UNIQUE_ID", "graph": "PROMPT", "dynamic_prompt": "DYNPROMPT"}}
 
         node_name = f"DiffSynth{type_name}Inference"
         node_class = type(node_name, (), {
             "INPUT_TYPES": classmethod(input_types),
-            "RETURN_TYPES": ("IMAGE",) if meta.output_type in ("image", "video") else (("AUDIO",) if meta.output_type == "audio" else ("IMAGE", "AUDIO")),
-            "RETURN_NAMES": ("image",) if meta.output_type == "image" else (("video",) if meta.output_type == "video" else (("audio",) if meta.output_type == "audio" else ("video", "audio"))),
-            "FUNCTION": "execute", "CATEGORY": "DiffSynth/inference", "OUTPUT_NODE": True,
+            "RETURN_TYPES": return_types,
+            "RETURN_NAMES": return_names,
+            "FUNCTION": "execute", "CATEGORY": "DiffSynth/inference",
             "execute": execute,
         })
         nodes[node_name] = node_class

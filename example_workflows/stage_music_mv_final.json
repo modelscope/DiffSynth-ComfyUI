@@ -1,0 +1,3996 @@
+{
+  "id": "80ab7613-6959-4201-967a-ae0f0a10917f",
+  "revision": 0,
+  "last_node_id": 59,
+  "last_link_id": 76,
+  "nodes": [
+    {
+      "id": 10,
+      "type": "DiffSynthMiniMaxMusic3Inference",
+      "pos": [
+        40,
+        490
+      ],
+      "size": [
+        420,
+        444
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "Generate",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthMiniMaxMusic3Inference"
+      },
+      "widgets_values": [
+        "Genre: dreamy synth pop instrumental. BPM: 88. Key: F major. A short 15 to 20 second cue for a music video opening, warm and nostalgic, starting right away and ending cleanly without a long intro or outro. Instrumental only: no vocals, no singing, no vocal chops. Arrangement: warm analog pads and plucked synth arpeggios under a soft lead synth melody, slow groove brushed drums, deep sub bass and a reverb-drenched guitar filling the background, like neon light on wet asphalt.",
+        " ",
+        0,
+        "randomize",
+        30,
+        20,
+        1.7
+      ],
+      "widgets_values_named": {
+        "prompt": "Genre: dreamy synth pop instrumental. BPM: 88. Key: F major. A short 15 to 20 second cue for a music video opening, warm and nostalgic, starting right away and ending cleanly without a long intro or outro. Instrumental only: no vocals, no singing, no vocal chops. Arrangement: warm analog pads and plucked synth arpeggios under a soft lead synth melody, slow groove brushed drums, deep sub bass and a reverb-drenched guitar filling the background, like neon light on wet asphalt.",
+        "lyrics": " ",
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "num_inference_steps": 30,
+        "max_audio_duration": 20,
+        "cfg_scale": 1.7
+      }
+    },
+    {
+      "id": 11,
+      "type": "DiffSynthStageGate",
+      "pos": [
+        40,
+        1586
+      ],
+      "size": [
+        440,
+        620
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 11
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            51
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "take_index",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "⏸ Breakpoint",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthStageGate"
+      },
+      "widgets_values": [
+        "song",
+        "Settle the song first, then design every shot around the music",
+        24
+      ],
+      "widgets_values_named": {
+        "stage": "song",
+        "note": "Settle the song first, then design every shot around the music",
+        "preview_fps": 24
+      },
+      "bgcolor": "#6b4f00"
+    },
+    {
+      "id": 21,
+      "type": "DiffSynthZImageInference",
+      "pos": [
+        560,
+        490
+      ],
+      "size": [
+        420,
+        600
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "link": 22
+        },
+        {
+          "name": "input_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "edit_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "sigma_shift",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "controlnet_inputs",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "image2lora_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "Generate",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthZImageInference"
+      },
+      "widgets_values": [
+        "Cinematic music video frame, a city street at night after the rain, a girl in a beige trench coat standing on the crosswalk with her back to the camera, neon signs stretching into coloured reflections on the wet asphalt, blurred car lights in the distance, cool colour grade, 35mm film texture",
+        0,
+        "randomize",
+        8,
+        480,
+        832,
+        "",
+        1,
+        1,
+        true
+      ],
+      "widgets_values_named": {
+        "prompt": "Cinematic music video frame, a city street at night after the rain, a girl in a beige trench coat standing on the crosswalk with her back to the camera, neon signs stretching into coloured reflections on the wet asphalt, blurred car lights in the distance, cool colour grade, 35mm film texture",
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "num_inference_steps": 8,
+        "height": 480,
+        "width": 832,
+        "negative_prompt": "",
+        "cfg_scale": 1,
+        "denoising_strength": 1,
+        "edit_image_auto_resize": true
+      }
+    },
+    {
+      "id": 22,
+      "type": "DiffSynthStageGate",
+      "pos": [
+        560,
+        1586
+      ],
+      "size": [
+        440,
+        620
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 23
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            40
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "take_index",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "⏸ Breakpoint",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthStageGate"
+      },
+      "widgets_values": [
+        "shot1_key",
+        "Queue again for more takes; click Accept & continue once you are happy to release the next stage",
+        24
+      ],
+      "widgets_values_named": {
+        "stage": "shot1_key",
+        "note": "Queue again for more takes; click Accept & continue once you are happy to release the next stage",
+        "preview_fps": 24
+      }
+    },
+    {
+      "id": 24,
+      "type": "DiffSynthZImageInference",
+      "pos": [
+        1080,
+        490
+      ],
+      "size": [
+        420,
+        600
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "link": 56
+        },
+        {
+          "name": "input_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "edit_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "sigma_shift",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "controlnet_inputs",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "image2lora_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "Generate",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthZImageInference"
+      },
+      "widgets_values": [
+        "Cinematic music video frame, the same girl sitting by the full height window of a street corner convenience store, holding a hot drink in her hands, condensation and droplets on the glass, neon blurred outside the window, warm interior light against the cool night, 35mm film texture",
+        0,
+        "randomize",
+        8,
+        480,
+        832,
+        "",
+        1,
+        1,
+        true
+      ],
+      "widgets_values_named": {
+        "prompt": "Cinematic music video frame, the same girl sitting by the full height window of a street corner convenience store, holding a hot drink in her hands, condensation and droplets on the glass, neon blurred outside the window, warm interior light against the cool night, 35mm film texture",
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "num_inference_steps": 8,
+        "height": 480,
+        "width": 832,
+        "negative_prompt": "",
+        "cfg_scale": 1,
+        "denoising_strength": 1,
+        "edit_image_auto_resize": true
+      }
+    },
+    {
+      "id": 25,
+      "type": "DiffSynthStageGate",
+      "pos": [
+        1080,
+        1586
+      ],
+      "size": [
+        440,
+        620
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 26
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            45
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "take_index",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "⏸ Breakpoint",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthStageGate"
+      },
+      "widgets_values": [
+        "shot2_key",
+        "Queue again for more takes; click Accept & continue once you are happy to release the next stage",
+        24
+      ],
+      "widgets_values_named": {
+        "stage": "shot2_key",
+        "note": "Queue again for more takes; click Accept & continue once you are happy to release the next stage",
+        "preview_fps": 24
+      }
+    },
+    {
+      "id": 35,
+      "type": "PrimitiveString",
+      "pos": [
+        1600,
+        280
+      ],
+      "size": [
+        420,
+        140
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            41,
+            46
+          ]
+        }
+      ],
+      "title": "keyframe_indices",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "0"
+      ],
+      "widgets_values_named": {
+        "value": "0"
+      }
+    },
+    {
+      "id": 37,
+      "type": "DiffSynthMiniMaxH3Inference",
+      "pos": [
+        1600,
+        490
+      ],
+      "size": [
+        420,
+        1016
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "link": 68
+        },
+        {
+          "name": "keyframes",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 40
+        },
+        {
+          "name": "keyframe_indices",
+          "shape": 7,
+          "type": "STRING",
+          "link": 41
+        },
+        {
+          "name": "references",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "control_video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "retake_video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "frame_regions_to_retake",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "retake_audio",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "seconds_regions_to_retake",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "text_embedding",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            42
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "Generate",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthMiniMaxH3Inference"
+      },
+      "widgets_values": [
+        "The girl slowly turns her head back, her hair lifted by the wind, neon reflections flowing across the wet asphalt, the camera tracks sideways slowly, cinematic camera work, quiet atmosphere",
+        42,
+        "randomize",
+        4,
+        480,
+        832,
+        " ",
+        243,
+        1,
+        6,
+        3,
+        true,
+        256,
+        64,
+        false,
+        false,
+        2048,
+        768,
+        1032192,
+        1,
+        32000
+      ],
+      "widgets_values_named": {
+        "prompt": "The girl slowly turns her head back, her hair lifted by the wind, neon reflections flowing across the wet asphalt, the camera tracks sideways slowly, cinematic camera work, quiet atmosphere",
+        "seed": 42,
+        "control_after_generate": "randomize",
+        "num_inference_steps": 4,
+        "height": 480,
+        "width": 832,
+        "negative_prompt": " ",
+        "num_frames": 243,
+        "cfg_scale": 1,
+        "flow_shift": 6,
+        "audio_flow_shift": 3,
+        "tiled": true,
+        "tile_size": 256,
+        "tile_overlap": 64,
+        "use_gradient_checkpointing": false,
+        "use_gradient_checkpointing_offload": false,
+        "ref_image_short_edge": 2048,
+        "ref_video_short_edge": 768,
+        "ref_video_max_pixels": 1032192,
+        "control_scale": 1,
+        "retake_audio_sample_rate": 32000
+      }
+    },
+    {
+      "id": 38,
+      "type": "DiffSynthStageGate",
+      "pos": [
+        1600,
+        1586
+      ],
+      "size": [
+        440,
+        620
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 42
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            48
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "take_index",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "⏸ Breakpoint",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthStageGate"
+      },
+      "widgets_values": [
+        "shot1",
+        "Shot 1 takes; release the next stage once you are happy",
+        24
+      ],
+      "widgets_values_named": {
+        "stage": "shot1",
+        "note": "Shot 1 takes; release the next stage once you are happy",
+        "preview_fps": 24
+      }
+    },
+    {
+      "id": 40,
+      "type": "DiffSynthMiniMaxH3Inference",
+      "pos": [
+        2120,
+        490
+      ],
+      "size": [
+        420,
+        1016
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "link": 71
+        },
+        {
+          "name": "keyframes",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 45
+        },
+        {
+          "name": "keyframe_indices",
+          "shape": 7,
+          "type": "STRING",
+          "link": 46
+        },
+        {
+          "name": "references",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "control_video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "retake_video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "frame_regions_to_retake",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "retake_audio",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "seconds_regions_to_retake",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "text_embedding",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            47
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "Generate",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthMiniMaxH3Inference"
+      },
+      "widgets_values": [
+        "The girl blows gently on her hot drink, a fingertip draws a line through the condensation on the glass, neon flickering outside the window, the camera slowly pushes in, cinematic camera work",
+        42,
+        "randomize",
+        4,
+        480,
+        832,
+        " ",
+        243,
+        1,
+        6,
+        3,
+        true,
+        256,
+        64,
+        false,
+        false,
+        2048,
+        768,
+        1032192,
+        1,
+        32000
+      ],
+      "widgets_values_named": {
+        "prompt": "The girl blows gently on her hot drink, a fingertip draws a line through the condensation on the glass, neon flickering outside the window, the camera slowly pushes in, cinematic camera work",
+        "seed": 42,
+        "control_after_generate": "randomize",
+        "num_inference_steps": 4,
+        "height": 480,
+        "width": 832,
+        "negative_prompt": " ",
+        "num_frames": 243,
+        "cfg_scale": 1,
+        "flow_shift": 6,
+        "audio_flow_shift": 3,
+        "tiled": true,
+        "tile_size": 256,
+        "tile_overlap": 64,
+        "use_gradient_checkpointing": false,
+        "use_gradient_checkpointing_offload": false,
+        "ref_image_short_edge": 2048,
+        "ref_video_short_edge": 768,
+        "ref_video_max_pixels": 1032192,
+        "control_scale": 1,
+        "retake_audio_sample_rate": 32000
+      }
+    },
+    {
+      "id": 41,
+      "type": "DiffSynthStageGate",
+      "pos": [
+        2120,
+        1586
+      ],
+      "size": [
+        440,
+        620
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 47
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            49
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "take_index",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "⏸ Breakpoint",
+      "properties": {
+        "cnr_id": "diffsynth-studio-comfyui",
+        "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+        "Node name for S&R": "DiffSynthStageGate"
+      },
+      "widgets_values": [
+        "shot2",
+        "Shot 2 takes; release the next stage once you are happy",
+        24
+      ],
+      "widgets_values_named": {
+        "stage": "shot2",
+        "note": "Shot 2 takes; release the next stage once you are happy",
+        "preview_fps": 24
+      }
+    },
+    {
+      "id": 42,
+      "type": "ImageBatch",
+      "pos": [
+        2640,
+        1586
+      ],
+      "size": [
+        420,
+        140
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 48
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 49
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            50
+          ]
+        }
+      ],
+      "title": "Shot stitching",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "ImageBatch"
+      }
+    },
+    {
+      "id": 43,
+      "type": "CreateVideo",
+      "pos": [
+        3160,
+        1586
+      ],
+      "size": [
+        420,
+        212
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 50
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 51
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            52
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 44,
+      "type": "SaveVideo",
+      "pos": [
+        3160,
+        1858
+      ],
+      "size": [
+        420,
+        340
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "DiffSynth/stage_music_mv",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "DiffSynth/stage_music_mv",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 55,
+      "type": "82be56de-8229-5d6a-8df3-f5cc9add23b6",
+      "title": "Models · MiniMax-Music3",
+      "pos": [
+        40,
+        110
+      ],
+      "size": [
+        420,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "song_pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": []
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 56,
+      "type": "ccaa88c4-d72f-5081-b104-354c0dbcecb6",
+      "title": "Models · Z-Image-Turbo",
+      "pos": [
+        560,
+        110
+      ],
+      "size": [
+        420,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "shot1_key_pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "shot2_key_pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "links": [
+            56
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": []
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 57,
+      "type": "e1122b30-6a55-5413-b404-58bc9f5a1463",
+      "title": "Models · MiniMax-H3 + 4-step LoRA",
+      "pos": [
+        1600,
+        110
+      ],
+      "size": [
+        420,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "shot1_pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "links": [
+            68
+          ]
+        },
+        {
+          "name": "shot2_pipe",
+          "type": "DIFFSYNTH_PIPE",
+          "links": [
+            71
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": []
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 58,
+      "type": "MarkdownNote",
+      "title": "START HERE · How to run",
+      "pos": [
+        40,
+        -1160
+      ],
+      "size": [
+        1000,
+        1100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {},
+      "widgets_values": [
+        "A workflow is a chain of **stages**. A stage is one step of the design — the product still, the keyframe, the shot — and it only runs once the step before it has an accepted take.\n\n## What a stage is\n\nEach ⏸ Breakpoint (Stage Gate) ends one step, and its `stage` field names that step. The name is not a label, it decides what the step remembers:\n\n- **Where work is saved** — `output/diffsynth_stages/<stage>/` holds every take as a media file, plus a `manifest.json`.\n- **Which takes the gate lists** — the cards under a gate are read from that folder.\n- **Which take counts as accepted** — the pick is stored in the same folder, per name.\n\nChanging `stage` therefore does not edit the step: it points the gate at a different folder, i.e. another set of candidates. Keep every `stage` name unique inside one workflow — two gates with the same name read and write the same folder.\n\n## Step 1 · Run\n\nPress **Run**, or **New take** in the gate panel. The stage generates once and its gate stores the result as take **#1** under `output/diffsynth_stages/<stage>/`. Everything downstream stays blocked.\n\n## Step 2 · Pick a take\n\nEach take is a card under its gate: an image thumbnail, an mp4 player for video, an audio player for sound. Not happy? Run again for **#2**, **#3** … The seed is `randomize`, so every Run draws a new one.\n\n## Step 3 · Continue\n\nClick **Accept & continue** on the take you keep. The next stage unlocks — press **Run** to generate it. An accepted take is decoded from its own file rather than regenerated, so the next stage works from the take you approved.\n\n## Step 4 · Go back\n\n- **Reopen stage** clears the accepted pick (and the picks downstream). Every take stays on disk, so re-accept instead of re-rendering.\n- **Clear all takes** deletes the folder `output/diffsynth_stages/<stage>/` from disk — takes and the pick. The stages after it keep their own takes; only their picks are cleared. This cannot be undone.\n\n## Starting a second design\n\nRename every ⏸ Breakpoint, e.g. `product_v2`, `keyframe_v2`, … Nothing is copied, moved or deleted: the previous folder stays on disk under its old name and the workflow starts from an empty candidate list. Type the old name again to switch back to the first design.\n\nThat is the only link between a stage and its files — the name. There is no import, no copy step, and no way to lose the old result by renaming."
+      ],
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 59,
+      "type": "MarkdownNote",
+      "title": "README · Parameters & stages",
+      "pos": [
+        1060,
+        -1160
+      ],
+      "size": [
+        1000,
+        1100
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "properties": {},
+      "widgets_values": [
+        "## Parameters\n\n### ⏸ Stage Gate\n\n- **`stage`** — names the step and the folder that step writes to: `output/diffsynth_stages/<stage>/`. Changing it switches the gate to another candidate set; keep every gate's name unique.\n- **`preview_fps`** — the frame rate written into a multi-frame take. The name is historical: that mp4 is not an extra preview, it *is* the take, so this is the speed the clip plays everywhere. Match the fps you save the final video with, or it plays too fast or too slow. The frame count is never touched.\n- **Take files** — a take is stored as the media it produced, not as a separate tensor: `take_0001.mp4` (H.264, crf 12) for a clip, `take_0001.png` for a still, `take_0001.flac` for a stage that only makes sound. When a stage returns frames and sound together the sound is muxed into that same mp4 as AAC, so one clip is one file. The accepted take is decoded from that same file, so frames cross each stage as 8-bit video with the voice still attached.\n\n### Generate (Inference)\n\n- **`seed`** — with `control_after_generate = randomize`, every Run draws a new seed and therefore a new take. Set it to `fixed` to re-render exactly the same result.\n- **`num_frames`** — the video pipeline snaps it up to the nearest `17n+5`, so a clip can be slightly longer than the number you typed.\n- **`keyframe_indices`** — which frame of the clip the incoming image is pinned to: `0` = first frame, `-1` = last frame, `\"0,-1\"` = both. It is `0` here, so the accepted key image opens the shot.\n- **`tiled`** — VAE encode/decode in tiles: slower, but far less VRAM. Turn it off when you have headroom.\n\n## Where takes live\n\n```\noutput/diffsynth_stages/<stage>/\n  manifest.json   take list + accepted pick\n  take_0001.mp4   clip take: the frames the next stage reads back, plus its own sound when the stage made one\n  take_0001.png   still take (single frame)\n  take_0001.flac  sound-only take (the stage makes no frames)\n```\n\nA take is stored as the media file it produced, so the folder holds nothing else — no tensor copies, and no separate audio file beside a clip take. The accepted take is decoded from that same file, so deleting it deletes the only copy. One folder per stage name: nothing is shared between two names, so a rename never touches the old results.\n\n## Models\n\nOpen a **Models · …** subgraph to change model paths, dtype, device, VRAM limit or LoRA. A Loader has no stage setting: it follows the gates it feeds and unloads right after the last stage it serves is accepted.\n\n## This workflow\n\nMusic video — five breakpoints, left to right.\n\n1. **`song`** — full track. Accept it before designing any shot: every keyframe is written around the accepted mood.\n2. **`shot1_key`** — key still for shot 1 (Z-Image).\n3. **`shot2_key`** — key still for shot 2.\n4. **`shot1`** — shot 1, video + audio, pinned to `shot1_key` as its first frame through `keyframe_indices = 0`.\n5. **`shot2`** — shot 2, same contract.\n\n*Shot stitching* batches both clips into one video."
+      ],
+      "color": "#000000",
+      "bgcolor": "#000000"
+    }
+  ],
+  "links": [
+    [
+      10,
+      55,
+      0,
+      10,
+      0,
+      "DIFFSYNTH_PIPE"
+    ],
+    [
+      11,
+      10,
+      0,
+      11,
+      0,
+      "AUDIO"
+    ],
+    [
+      22,
+      56,
+      0,
+      21,
+      0,
+      "DIFFSYNTH_PIPE"
+    ],
+    [
+      23,
+      21,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      24,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      40,
+      22,
+      0,
+      37,
+      1,
+      "*"
+    ],
+    [
+      41,
+      35,
+      0,
+      37,
+      2,
+      "STRING"
+    ],
+    [
+      42,
+      37,
+      0,
+      38,
+      0,
+      "IMAGE"
+    ],
+    [
+      45,
+      25,
+      0,
+      40,
+      1,
+      "*"
+    ],
+    [
+      46,
+      35,
+      0,
+      40,
+      2,
+      "STRING"
+    ],
+    [
+      47,
+      40,
+      0,
+      41,
+      0,
+      "IMAGE"
+    ],
+    [
+      48,
+      38,
+      0,
+      42,
+      0,
+      "*"
+    ],
+    [
+      49,
+      41,
+      0,
+      42,
+      1,
+      "*"
+    ],
+    [
+      50,
+      42,
+      0,
+      43,
+      0,
+      "IMAGE"
+    ],
+    [
+      51,
+      11,
+      0,
+      43,
+      1,
+      "*"
+    ],
+    [
+      56,
+      56,
+      1,
+      24,
+      0,
+      "DIFFSYNTH_PIPE"
+    ],
+    [
+      68,
+      57,
+      0,
+      37,
+      0,
+      "DIFFSYNTH_PIPE"
+    ],
+    [
+      71,
+      57,
+      1,
+      40,
+      0,
+      "DIFFSYNTH_PIPE"
+    ],
+    [
+      52,
+      43,
+      0,
+      44,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01 Song",
+      "bounding": [
+        20,
+        30,
+        480,
+        2216
+      ],
+      "color": "#88aACC",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02 Shot 1 keyframe",
+      "bounding": [
+        540,
+        30,
+        480,
+        2216
+      ],
+      "color": "#CC88AA",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03 Shot 2 keyframe",
+      "bounding": [
+        1060,
+        30,
+        480,
+        2216
+      ],
+      "color": "#aACC88",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04 Shot 1 clip",
+      "bounding": [
+        1580,
+        30,
+        480,
+        2216
+      ],
+      "color": "#CCAA88",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05 Shot 2 clip",
+      "bounding": [
+        2100,
+        30,
+        480,
+        2216
+      ],
+      "color": "#AA88CC",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "Final · Assemble & save",
+      "bounding": [
+        2620,
+        30,
+        1000,
+        2216
+      ],
+      "color": "#88CCBB",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        50,
+        290
+      ]
+    },
+    "frontendVersion": "1.57.1"
+  },
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "82be56de-8229-5d6a-8df3-f5cc9add23b6",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 49,
+          "lastLinkId": 72,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Models · MiniMax-Music3",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -100,
+            100,
+            120,
+            60
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            2060,
+            100,
+            180,
+            100
+          ]
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "3fcee86a-ddc5-5f44-9d98-517459b8ac3b",
+            "name": "song_pipe",
+            "type": "DIFFSYNTH_PIPE",
+            "linkIds": [
+              72
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "DiffSynthVRAMConfig",
+            "pos": [
+              80,
+              100
+            ],
+            "size": [
+              420,
+              264
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "vram_config",
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  1,
+                  2,
+                  63,
+                  64,
+                  65
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthVRAMConfig"
+            },
+            "widgets_values": [
+              "cpu",
+              "bfloat16",
+              "cpu",
+              "bfloat16",
+              "cuda",
+              "bfloat16",
+              "cuda",
+              "bfloat16"
+            ],
+            "widgets_values_named": {
+              "offload_device": "cpu",
+              "offload_dtype": "bfloat16",
+              "onload_device": "cpu",
+              "onload_dtype": "bfloat16",
+              "preparing_device": "cuda",
+              "preparing_dtype": "bfloat16",
+              "computation_device": "cuda",
+              "computation_dtype": "bfloat16"
+            }
+          },
+          {
+            "id": 2,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              100
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 1
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-Music3",
+              "language_model/model*.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-Music3",
+              "origin_file_pattern": "language_model/model*.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 3,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              428
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 2
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-Music3",
+              "rvq_depth_decoder/diffusion_pytorch_model.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-Music3",
+              "origin_file_pattern": "rvq_depth_decoder/diffusion_pytorch_model.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "DiffSynthMergeModelConfigs",
+            "pos": [
+              1040,
+              100
+            ],
+            "size": [
+              420,
+              264
+            ],
+            "flags": {},
+            "order": 28,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model_config_1",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 3
+              },
+              {
+                "name": "model_config_2",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 4
+              },
+              {
+                "name": "model_config_3",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 8
+              },
+              {
+                "name": "model_config_4",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 61
+              },
+              {
+                "name": "model_config_5",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 62
+              },
+              {
+                "name": "model_config_6",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_7",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_8",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_configs",
+                "type": "DIFFSYNTH_MODEL_CONFIG_LIST",
+                "slot_index": 0,
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthMergeModelConfigs"
+            }
+          },
+          {
+            "id": 5,
+            "type": "DiffSynthVRAMLimit",
+            "pos": [
+              80,
+              454
+            ],
+            "size": [
+              420,
+              140
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "vram_limit",
+                "type": "DIFFSYNTH_VRAM_LIMIT",
+                "slot_index": 0,
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthVRAMLimit"
+            },
+            "widgets_values": [
+              "cuda",
+              0.5
+            ],
+            "widgets_values_named": {
+              "device": "cuda",
+              "buffer_size": 0.5
+            }
+          },
+          {
+            "id": 6,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              80,
+              684
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": null
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-Music3",
+              "tokenizer/",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-Music3",
+              "origin_file_pattern": "tokenizer/",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 7,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              756
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 65
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-Music3",
+              "transformer/diffusion_pytorch_model*.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-Music3",
+              "origin_file_pattern": "transformer/diffusion_pytorch_model*.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 8,
+            "type": "DiffSynthMiniMaxMusic3Loader",
+            "pos": [
+              1520,
+              100
+            ],
+            "size": [
+              420,
+              212
+            ],
+            "flags": {},
+            "order": 31,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model_configs",
+                "type": "DIFFSYNTH_MODEL_CONFIG_LIST",
+                "link": 5
+              },
+              {
+                "name": "tokenizer_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 7
+              },
+              {
+                "name": "vram_limit",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_LIMIT",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  72
+                ]
+              }
+            ],
+            "title": "Loader · MiniMax-Music3",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthMiniMaxMusic3Loader"
+            },
+            "widgets_values": [
+              "bfloat16",
+              "cuda",
+              true,
+              "song"
+            ],
+            "widgets_values_named": {
+              "torch_dtype": "bfloat16",
+              "device": "cuda",
+              "redirect_common_files": true,
+              "stage": "song"
+            }
+          },
+          {
+            "id": 48,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              1084
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 63
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  61
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-Music3",
+              "condition_encoder/diffusion_pytorch_model.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-Music3",
+              "origin_file_pattern": "condition_encoder/diffusion_pytorch_model.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 49,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              1412
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 64
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  62
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-Music3",
+              "vocoder/diffusion_pytorch_model.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-Music3",
+              "origin_file_pattern": "vocoder/diffusion_pytorch_model.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 2,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 3,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 4,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 5,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_MODEL_CONFIG_LIST"
+          },
+          {
+            "id": 6,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 2,
+            "type": "DIFFSYNTH_VRAM_LIMIT"
+          },
+          {
+            "id": 7,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 8,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 2,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 61,
+            "origin_id": 48,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 3,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 63,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 48,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 62,
+            "origin_id": 49,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 4,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 64,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 49,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 65,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 72,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_PIPE"
+          }
+        ],
+        "extra": {
+          "ds": {
+            "scale": 0.7,
+            "offset": [
+              100,
+              20
+            ]
+          }
+        }
+      },
+      {
+        "id": "ccaa88c4-d72f-5081-b104-354c0dbcecb6",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 46,
+          "lastLinkId": 74,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Models · Z-Image-Turbo",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -100,
+            100,
+            120,
+            60
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            2060,
+            100,
+            180,
+            100
+          ]
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "9cb44961-13e4-545f-b69a-076fb7f9c1a4",
+            "name": "shot1_key_pipe",
+            "type": "DIFFSYNTH_PIPE",
+            "linkIds": [
+              73
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2535b8b9-e104-50d5-b763-b151b3f7f12e",
+            "name": "shot2_key_pipe",
+            "type": "DIFFSYNTH_PIPE",
+            "linkIds": [
+              74
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 12,
+            "type": "DiffSynthVRAMConfig",
+            "pos": [
+              80,
+              100
+            ],
+            "size": [
+              420,
+              264
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "vram_config",
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  12,
+                  13,
+                  14
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthVRAMConfig"
+            },
+            "widgets_values": [
+              "cpu",
+              "bfloat16",
+              "cpu",
+              "bfloat16",
+              "cuda",
+              "bfloat16",
+              "cuda",
+              "bfloat16"
+            ],
+            "widgets_values_named": {
+              "offload_device": "cpu",
+              "offload_dtype": "bfloat16",
+              "onload_device": "cpu",
+              "onload_dtype": "bfloat16",
+              "preparing_device": "cuda",
+              "preparing_dtype": "bfloat16",
+              "computation_device": "cuda",
+              "computation_dtype": "bfloat16"
+            }
+          },
+          {
+            "id": 13,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              100
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 21,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 12
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  15
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "Tongyi-MAI/Z-Image-Turbo",
+              "transformer/*.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "Tongyi-MAI/Z-Image-Turbo",
+              "origin_file_pattern": "transformer/*.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 14,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              428
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 22,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 13
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  16
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "Tongyi-MAI/Z-Image-Turbo",
+              "text_encoder/*.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "Tongyi-MAI/Z-Image-Turbo",
+              "origin_file_pattern": "text_encoder/*.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 15,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              756
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 23,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 14
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  17
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "Tongyi-MAI/Z-Image-Turbo",
+              "vae/diffusion_pytorch_model.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "Tongyi-MAI/Z-Image-Turbo",
+              "origin_file_pattern": "vae/diffusion_pytorch_model.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 16,
+            "type": "DiffSynthMergeModelConfigs",
+            "pos": [
+              1040,
+              100
+            ],
+            "size": [
+              420,
+              264
+            ],
+            "flags": {},
+            "order": 29,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model_config_1",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 15
+              },
+              {
+                "name": "model_config_2",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 16
+              },
+              {
+                "name": "model_config_3",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 17
+              },
+              {
+                "name": "model_config_4",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_5",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_6",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_7",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_8",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_configs",
+                "type": "DIFFSYNTH_MODEL_CONFIG_LIST",
+                "slot_index": 0,
+                "links": [
+                  18,
+                  53
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthMergeModelConfigs"
+            }
+          },
+          {
+            "id": 17,
+            "type": "DiffSynthVRAMLimit",
+            "pos": [
+              80,
+              454
+            ],
+            "size": [
+              420,
+              140
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "vram_limit",
+                "type": "DIFFSYNTH_VRAM_LIMIT",
+                "slot_index": 0,
+                "links": [
+                  19,
+                  55
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthVRAMLimit"
+            },
+            "widgets_values": [
+              "cuda",
+              0.5
+            ],
+            "widgets_values_named": {
+              "device": "cuda",
+              "buffer_size": 0.5
+            }
+          },
+          {
+            "id": 18,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              80,
+              684
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": null
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  20,
+                  54
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "Tongyi-MAI/Z-Image-Turbo",
+              "tokenizer/",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "Tongyi-MAI/Z-Image-Turbo",
+              "origin_file_pattern": "tokenizer/",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 19,
+            "type": "DiffSynthZImageLoader",
+            "pos": [
+              1520,
+              100
+            ],
+            "size": [
+              420,
+              212
+            ],
+            "flags": {},
+            "order": 32,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model_configs",
+                "type": "DIFFSYNTH_MODEL_CONFIG_LIST",
+                "link": 18
+              },
+              {
+                "name": "tokenizer_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 20
+              },
+              {
+                "name": "vram_limit",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_LIMIT",
+                "link": 19
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  73
+                ]
+              }
+            ],
+            "title": "Loader · ZImage",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthZImageLoader"
+            },
+            "widgets_values": [
+              "bfloat16",
+              "cuda",
+              true,
+              "shot1_key"
+            ],
+            "widgets_values_named": {
+              "torch_dtype": "bfloat16",
+              "device": "cuda",
+              "enable_npu_patch": true,
+              "stage": "shot1_key"
+            }
+          },
+          {
+            "id": 46,
+            "type": "DiffSynthZImageLoader",
+            "pos": [
+              1520,
+              402
+            ],
+            "size": [
+              420,
+              212
+            ],
+            "flags": {},
+            "order": 33,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model_configs",
+                "type": "DIFFSYNTH_MODEL_CONFIG_LIST",
+                "link": 53
+              },
+              {
+                "name": "tokenizer_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 54
+              },
+              {
+                "name": "vram_limit",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_LIMIT",
+                "link": 55
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  74
+                ]
+              }
+            ],
+            "title": "Loader · ZImage",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthZImageLoader"
+            },
+            "widgets_values": [
+              "bfloat16",
+              "cuda",
+              true,
+              "shot2_key"
+            ],
+            "widgets_values_named": {
+              "torch_dtype": "bfloat16",
+              "device": "cuda",
+              "enable_npu_patch": true,
+              "stage": "shot2_key"
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 12,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 13,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 14,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 15,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 16,
+            "origin_id": 14,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 17,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 2,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 18,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_MODEL_CONFIG_LIST"
+          },
+          {
+            "id": 19,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 2,
+            "type": "DIFFSYNTH_VRAM_LIMIT"
+          },
+          {
+            "id": 20,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 53,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 46,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_MODEL_CONFIG_LIST"
+          },
+          {
+            "id": 54,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 46,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 55,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 46,
+            "target_slot": 2,
+            "type": "DIFFSYNTH_VRAM_LIMIT"
+          },
+          {
+            "id": 73,
+            "origin_id": 19,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_PIPE"
+          },
+          {
+            "id": 74,
+            "origin_id": 46,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_PIPE"
+          }
+        ],
+        "extra": {
+          "ds": {
+            "scale": 0.7,
+            "offset": [
+              100,
+              20
+            ]
+          }
+        }
+      },
+      {
+        "id": "e1122b30-6a55-5413-b404-58bc9f5a1463",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 54,
+          "lastLinkId": 76,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Models · MiniMax-H3 + 4-step LoRA",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -100,
+            100,
+            120,
+            60
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            3020,
+            100,
+            180,
+            100
+          ]
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "aabc299e-6080-594d-86c7-3428dd3ccb77",
+            "name": "shot1_pipe",
+            "type": "DIFFSYNTH_PIPE",
+            "linkIds": [
+              75
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ce970c2c-674e-5363-a13d-c84cab178abf",
+            "name": "shot2_pipe",
+            "type": "DIFFSYNTH_PIPE",
+            "linkIds": [
+              76
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 26,
+            "type": "DiffSynthVRAMConfig",
+            "pos": [
+              80,
+              100
+            ],
+            "size": [
+              420,
+              264
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "vram_config",
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  27,
+                  28,
+                  29,
+                  30
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthVRAMConfig"
+            },
+            "widgets_values": [
+              "cpu",
+              "bfloat16",
+              "cpu",
+              "bfloat16",
+              "cuda",
+              "bfloat16",
+              "cuda",
+              "bfloat16"
+            ],
+            "widgets_values_named": {
+              "offload_device": "cpu",
+              "offload_dtype": "bfloat16",
+              "onload_device": "cpu",
+              "onload_dtype": "bfloat16",
+              "preparing_device": "cuda",
+              "preparing_dtype": "bfloat16",
+              "computation_device": "cuda",
+              "computation_dtype": "bfloat16"
+            }
+          },
+          {
+            "id": 27,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              100
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 24,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 27
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  31
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-H3",
+              "FL2VA/text_encoder/model*.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-H3",
+              "origin_file_pattern": "FL2VA/text_encoder/model*.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 28,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              428
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 25,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 28
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  32
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-H3",
+              "FL2VA/transformer/model*.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-H3",
+              "origin_file_pattern": "FL2VA/transformer/model*.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 29,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              756
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 26,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 29
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  33
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-H3",
+              "FL2VA/video_vae/source/model.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-H3",
+              "origin_file_pattern": "FL2VA/video_vae/source/model.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 30,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              560,
+              1084
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 27,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": 30
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  34
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-H3",
+              "FL2VA/audio_vae/model.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-H3",
+              "origin_file_pattern": "FL2VA/audio_vae/model.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 31,
+            "type": "DiffSynthMergeModelConfigs",
+            "pos": [
+              1040,
+              100
+            ],
+            "size": [
+              420,
+              264
+            ],
+            "flags": {},
+            "order": 30,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model_config_1",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 31
+              },
+              {
+                "name": "model_config_2",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 32
+              },
+              {
+                "name": "model_config_3",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 33
+              },
+              {
+                "name": "model_config_4",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 34
+              },
+              {
+                "name": "model_config_5",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_6",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_7",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              },
+              {
+                "name": "model_config_8",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_configs",
+                "type": "DIFFSYNTH_MODEL_CONFIG_LIST",
+                "slot_index": 0,
+                "links": [
+                  35,
+                  57
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthMergeModelConfigs"
+            }
+          },
+          {
+            "id": 32,
+            "type": "DiffSynthVRAMLimit",
+            "pos": [
+              80,
+              454
+            ],
+            "size": [
+              420,
+              140
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "vram_limit",
+                "type": "DIFFSYNTH_VRAM_LIMIT",
+                "slot_index": 0,
+                "links": [
+                  36,
+                  59
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthVRAMLimit"
+            },
+            "widgets_values": [
+              "cuda",
+              0.5
+            ],
+            "widgets_values_named": {
+              "device": "cuda",
+              "buffer_size": 0.5
+            }
+          },
+          {
+            "id": 33,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              80,
+              684
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": null
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  37,
+                  58
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "MiniMax/MiniMax-H3",
+              "FL2VA/processor/",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "MiniMax/MiniMax-H3",
+              "origin_file_pattern": "FL2VA/processor/",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 34,
+            "type": "DiffSynthMiniMaxH3Loader",
+            "pos": [
+              1520,
+              100
+            ],
+            "size": [
+              420,
+              212
+            ],
+            "flags": {},
+            "order": 34,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model_configs",
+                "type": "DIFFSYNTH_MODEL_CONFIG_LIST",
+                "link": 35
+              },
+              {
+                "name": "processor_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 37
+              },
+              {
+                "name": "vram_limit",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_LIMIT",
+                "link": 36
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  39
+                ]
+              }
+            ],
+            "title": "Loader · MiniMaxH3",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthMiniMaxH3Loader"
+            },
+            "widgets_values": [
+              "bfloat16",
+              "cuda",
+              true,
+              "shot1"
+            ],
+            "widgets_values_named": {
+              "torch_dtype": "bfloat16",
+              "device": "cuda",
+              "redirect_common_files": true,
+              "stage": "shot1"
+            }
+          },
+          {
+            "id": 47,
+            "type": "DiffSynthMiniMaxH3Loader",
+            "pos": [
+              1520,
+              402
+            ],
+            "size": [
+              420,
+              212
+            ],
+            "flags": {},
+            "order": 35,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model_configs",
+                "type": "DIFFSYNTH_MODEL_CONFIG_LIST",
+                "link": 57
+              },
+              {
+                "name": "processor_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 58
+              },
+              {
+                "name": "vram_limit",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_LIMIT",
+                "link": 59
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  60
+                ]
+              }
+            ],
+            "title": "Loader · MiniMaxH3",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthMiniMaxH3Loader"
+            },
+            "widgets_values": [
+              "bfloat16",
+              "cuda",
+              true,
+              "shot2"
+            ],
+            "widgets_values_named": {
+              "torch_dtype": "bfloat16",
+              "device": "cuda",
+              "redirect_common_files": true,
+              "stage": "shot2"
+            }
+          },
+          {
+            "id": 52,
+            "type": "DiffSynthModelConfig",
+            "pos": [
+              80,
+              1012
+            ],
+            "size": [
+              420,
+              238
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "vram_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_VRAM_CONFIG",
+                "link": null
+              },
+              {
+                "name": "quant_config",
+                "shape": 7,
+                "type": "DIFFSYNTH_QUANT_CONFIG",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "slot_index": 0,
+                "links": [
+                  67,
+                  70
+                ]
+              }
+            ],
+            "title": "⚡ Speed-up LoRA · lightx2v 4-step",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthModelConfig"
+            },
+            "widgets_values": [
+              "lightx2v/Minimax-h3-Turbo",
+              "minimax_h3_fl2v_turbo_4step_v1.0_768p_bf16.safetensors",
+              "",
+              "modelscope",
+              false
+            ],
+            "widgets_values_named": {
+              "model_id": "lightx2v/Minimax-h3-Turbo",
+              "origin_file_pattern": "minimax_h3_fl2v_turbo_4step_v1.0_768p_bf16.safetensors",
+              "path": "",
+              "download_source": "modelscope",
+              "register_sidecar": false
+            }
+          },
+          {
+            "id": 50,
+            "type": "DiffSynthLoRAClear",
+            "pos": [
+              2000,
+              100
+            ],
+            "size": [
+              300,
+              120
+            ],
+            "flags": {},
+            "order": 39,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "link": 39
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  66
+                ]
+              }
+            ],
+            "title": "LoRA Clear · shot1",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthLoRAClear"
+            }
+          },
+          {
+            "id": 51,
+            "type": "DiffSynthLoRALoad",
+            "pos": [
+              2480,
+              100
+            ],
+            "size": [
+              420,
+              220
+            ],
+            "flags": {},
+            "order": 44,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "link": 66
+              },
+              {
+                "name": "lora_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 67
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  75
+                ]
+              }
+            ],
+            "title": "⚡ 4-step Turbo LoRA · shot1",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthLoRALoad"
+            },
+            "widgets_values": [
+              "dit",
+              1
+            ],
+            "widgets_values_named": {
+              "module": "dit",
+              "alpha": 1
+            }
+          },
+          {
+            "id": 53,
+            "type": "DiffSynthLoRAClear",
+            "pos": [
+              2000,
+              310
+            ],
+            "size": [
+              300,
+              120
+            ],
+            "flags": {},
+            "order": 40,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "link": 60
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  69
+                ]
+              }
+            ],
+            "title": "LoRA Clear · shot2",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthLoRAClear"
+            }
+          },
+          {
+            "id": 54,
+            "type": "DiffSynthLoRALoad",
+            "pos": [
+              2480,
+              410
+            ],
+            "size": [
+              420,
+              220
+            ],
+            "flags": {},
+            "order": 45,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "link": 69
+              },
+              {
+                "name": "lora_config",
+                "type": "DIFFSYNTH_MODEL_CONFIG",
+                "link": 70
+              }
+            ],
+            "outputs": [
+              {
+                "name": "pipe",
+                "type": "DIFFSYNTH_PIPE",
+                "slot_index": 0,
+                "links": [
+                  76
+                ]
+              }
+            ],
+            "title": "⚡ 4-step Turbo LoRA · shot2",
+            "properties": {
+              "cnr_id": "diffsynth-studio-comfyui",
+              "ver": "363131f41c556b1cfe9a1b3c5da4e0366b95f39e",
+              "Node name for S&R": "DiffSynthLoRALoad"
+            },
+            "widgets_values": [
+              "dit",
+              1
+            ],
+            "widgets_values_named": {
+              "module": "dit",
+              "alpha": 1
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 27,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 28,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 28,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 29,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 29,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 30,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 30,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_VRAM_CONFIG"
+          },
+          {
+            "id": 31,
+            "origin_id": 27,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 32,
+            "origin_id": 28,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 33,
+            "origin_id": 29,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 2,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 34,
+            "origin_id": 30,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 3,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 35,
+            "origin_id": 31,
+            "origin_slot": 0,
+            "target_id": 34,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_MODEL_CONFIG_LIST"
+          },
+          {
+            "id": 36,
+            "origin_id": 32,
+            "origin_slot": 0,
+            "target_id": 34,
+            "target_slot": 2,
+            "type": "DIFFSYNTH_VRAM_LIMIT"
+          },
+          {
+            "id": 37,
+            "origin_id": 33,
+            "origin_slot": 0,
+            "target_id": 34,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 39,
+            "origin_id": 34,
+            "origin_slot": 0,
+            "target_id": 50,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_PIPE"
+          },
+          {
+            "id": 57,
+            "origin_id": 31,
+            "origin_slot": 0,
+            "target_id": 47,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_MODEL_CONFIG_LIST"
+          },
+          {
+            "id": 58,
+            "origin_id": 33,
+            "origin_slot": 0,
+            "target_id": 47,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 59,
+            "origin_id": 32,
+            "origin_slot": 0,
+            "target_id": 47,
+            "target_slot": 2,
+            "type": "DIFFSYNTH_VRAM_LIMIT"
+          },
+          {
+            "id": 60,
+            "origin_id": 47,
+            "origin_slot": 0,
+            "target_id": 53,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_PIPE"
+          },
+          {
+            "id": 66,
+            "origin_id": 50,
+            "origin_slot": 0,
+            "target_id": 51,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_PIPE"
+          },
+          {
+            "id": 69,
+            "origin_id": 53,
+            "origin_slot": 0,
+            "target_id": 54,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_PIPE"
+          },
+          {
+            "id": 67,
+            "origin_id": 52,
+            "origin_slot": 0,
+            "target_id": 51,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 70,
+            "origin_id": 52,
+            "origin_slot": 0,
+            "target_id": 54,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_MODEL_CONFIG"
+          },
+          {
+            "id": 75,
+            "origin_id": 51,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "DIFFSYNTH_PIPE"
+          },
+          {
+            "id": 76,
+            "origin_id": 54,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "DIFFSYNTH_PIPE"
+          }
+        ],
+        "extra": {
+          "ds": {
+            "scale": 0.7,
+            "offset": [
+              100,
+              20
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
