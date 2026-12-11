@@ -106,16 +106,17 @@ All workflow JSON files are in [example_workflows/](example_workflows/). Both `g
 | HiDream O1 | [Image](example_workflows/general_hidream_o1_image.json) |
 | HiUni | [Text-to-Image](example_workflows/general_hiuni.json) |
 | Ideogram 4 | [FP8](example_workflows/general_ideogram4_fp8.json) |
+| Ideogram 4.6 | [Dev BF16 (Generation and Editing)](example_workflows/general_ideogram4_6_dev.json) |
 | JoyAI Image | [Edit](example_workflows/general_joyai_image_edit.json) |
 | Krea 2 | [Raw](example_workflows/general_krea2_raw.json) · [Turbo](example_workflows/general_krea2_turbo.json) |
 | Ming-Image-0.2-Design | [Text-to-Image](example_workflows/general_ming_image_0_2_design.json) |
 | MiniMax H3 Image | [Text-to-Image](example_workflows/general_minimax_h3_image.json) · [Edit](example_workflows/general_minimax_h3_image_edit.json) · [EntroPack](example_workflows/featured_minimax_h3_image_entropack.json) |
 | MOSS Image | [Base](example_workflows/general_moss_image_base.json) · [SFT](example_workflows/general_moss_image_sft.json) |
 | Qwen Image | [Standard](example_workflows/general_qwen_image.json) · [2512](example_workflows/general_qwen_image_2512.json) · [Edit](example_workflows/general_qwen_image_edit.json) · [Edit 2511 Lightning](example_workflows/featured_qwen_image_edit_2511_lightning.json) |
-| Qwen Image 2.1 | [Featured](example_workflows/featured_qwen_image_2_1.json) · [EntroPack](example_workflows/general_qwen_image_2_1_entropack.json) |
+| Qwen Image 2.1 | [Standard](example_workflows/featured_qwen_image_2_1.json) · [EntroPack](example_workflows/general_qwen_image_2_1_entropack.json) |
 | SenseNova U1.5 | [MoT](example_workflows/general_sensenova_u1_5_mot.json) |
 | Stable Diffusion | [v1.5](example_workflows/general_stable_diffusion_v1_5.json) · [XL Base 1.0](example_workflows/general_stable_diffusion_xl_base_1_0.json) |
-| Z-Image | [Standard](example_workflows/general_z_image.json) · [Turbo](example_workflows/general_z_image_turbo.json) · [Turbo Featured](example_workflows/featured_z_image_turbo.json) · [Turbo EntroPack](example_workflows/general_z_image_turbo_entropack.json) |
+| Z-Image | [Standard](example_workflows/general_z_image.json) · [Turbo](example_workflows/general_z_image_turbo.json) · [Turbo NF4](example_workflows/featured_z_image_turbo.json) · [Turbo EntroPack](example_workflows/general_z_image_turbo_entropack.json) |
 
 ### Video & Audio-Video Generation
 
@@ -123,9 +124,11 @@ All workflow JSON files are in [example_workflows/](example_workflows/). Both `g
 |-------|-----------|
 | LingBot Video | [Text-to-Video](example_workflows/general_lingbot_video_t2v.json) |
 | LTX-2 | [Two-Stage](example_workflows/general_ltx2_t2av_two_stage.json) · [2.3 Two-Stage](example_workflows/general_ltx2_3_t2av_two_stage.json) |
+| MAGI-2-Preview | [Audio-Video Generation](example_workflows/general_magi2_preview.json) |
 | MiniMax H3 | [FL2VA](example_workflows/general_minimax_h3_fl2va.json) · [FL2VA EntroPack](example_workflows/general_minimax_h3_fl2va_entropack.json) · [Ref2VA](example_workflows/general_minimax_h3_ref2va.json) · [Ref2VA EntroPack](example_workflows/general_minimax_h3_ref2va_entropack.json) · [Pruned NF4](example_workflows/featured_minimax_h3_prund_nf4.json) |
 | MOVA | [360P Image-to-Audio-Video](example_workflows/general_mova_360p_i2av.json) |
 | Qwen Video Edit | [Video Editing](example_workflows/general_qwen_video_edit.json) |
+| Vidu-S3 Mini | [Avatar](example_workflows/general_vidu_s3_mini_avatar.json) · [Avatar EntroPack](example_workflows/general_vidu_s3_mini_avatar_entropack.json) · [Editing](example_workflows/general_vidu_s3_mini_editing.json) · [Editing EntroPack](example_workflows/general_vidu_s3_mini_editing_entropack.json) |
 | Wan Video | [Text-to-Video 1.3B](example_workflows/general_wan_video_t2v_1_3b.json) · [Text-to-Video 14B](example_workflows/general_wan_video_t2v_14b.json) · [Fun A14B Control](example_workflows/general_wan_video_fun_a14b_control.json) |
 
 ### Audio Generation
