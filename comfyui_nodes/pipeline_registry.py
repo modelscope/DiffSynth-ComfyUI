@@ -44,6 +44,10 @@ PIPELINE_REGISTRY = {
         PipelineMeta("Fibo", "Fibo 2.0", "diffsynth.pipelines.fibo.FiboPipeline", "image"),
         PipelineMeta("HiUni", "HiUni", "diffsynth.pipelines.hiuni.HiUniPipeline", "image"),
         PipelineMeta("MingImage", "Ming-Image", "diffsynth.pipelines.ming_image.MingImagePipeline", "image"),
+        PipelineMeta("Magi2", "MAGI-2-Preview", f"{__package__}.pipeline_adapters.Magi2ComfyPipeline", "audio_video", 44100),
+        PipelineMeta("ViduS3Avatar", "Vidu-S3 Avatar", f"{__package__}.pipeline_adapters.ViduS3AvatarComfyPipeline", "audio_video", 48000),
+        PipelineMeta("ViduS3Editing", "Vidu-S3 Editing", f"{__package__}.pipeline_adapters.ViduS3EditingComfyPipeline", "video"),
+        PipelineMeta("Ideogram46", "Ideogram 4.6", f"{__package__}.pipeline_adapters.Ideogram46ComfyPipeline", "image"),
     ]
 }
 
