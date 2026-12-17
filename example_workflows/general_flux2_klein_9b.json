@@ -216,7 +216,7 @@
   "groups": [
     {"title": "VRAM/Quantization Config", "bounding": [0, 220, 320, 490], "color": "#88aACC", "font_size": 24, "flags": {}},
     {"title": "Model Config", "bounding": [400, 220, 1080, 680], "color": "#CC88AA", "font_size": 24, "flags": {}},
-    {"title": "Loader", "bounding": [1240, 220, 380, 310], "color": "#aACC88", "font_size": 24, "flags": {}},
+    {"title": "Loader", "bounding": [1540, 220, 380, 310], "color": "#aACC88", "font_size": 24, "flags": {}},
     {"title": "Inference", "bounding": [1980, 220, 780, 630], "color": "#CCAA88", "font_size": 24, "flags": {}}
   ],
   "config": {},

@@ -1,3 +1,5 @@
+"""Map pipeline signatures to ordered ComfyUI inputs."""
+
 import inspect
 import types
 from typing import Literal, Union, get_args, get_origin
@@ -16,224 +18,128 @@ _EXCLUDED = {
 }
 
 
-_REQUIRED_INPUTS = [
+PRIMARY_INPUT_NAMES = (
     "prompt",
     "lyrics",
     "seed",
     "num_inference_steps",
     "height",
     "width",
-]
+)
 
 
 _MULTILINE_STRING_NAMES = {"prompt", "negative_prompt", "lyrics"}
 
 
-def _is_image(annotation):
-    if annotation is Image.Image:
-        return True
-    origin = get_origin(annotation)
-    if origin in (list, tuple):
-        args = get_args(annotation)
-        return len(args) == 1 and args[0] is Image.Image
-    return False
-
-
-def _is_image_list(annotation):
-    origin = get_origin(annotation)
-    if origin in (list, tuple):
-        args = get_args(annotation)
-        return len(args) == 1 and args[0] is Image.Image
-    return False
-
-
-def _unwrap_union(annotation):
-    if get_origin(annotation) not in (Union, types.UnionType):
-        return annotation
+def is_sequence_of(annotation, element):
     args = get_args(annotation)
-    non_none = [a for a in args if a is not type(None)]
-    if not non_none:
-        return annotation
-    for priority in (str, int, float, bool):
-        if priority in non_none:
-            return priority
-    return non_none[0]
+    return get_origin(annotation) in (list, tuple) and len(args) == 1 and args[0] is element
 
 
-def _tuple_annotation(annotation):
-    inner = _unwrap_union(annotation)
-    origin = get_origin(inner)
-    if origin is tuple or inner is tuple:
-        args = get_args(inner)
-        if not args:
-            return "any"
-        elem_types = set()
-        for a in args:
-            if a is int:
-                elem_types.add("int")
-            elif a is float:
-                elem_types.add("float")
-            elif a is str:
-                elem_types.add("str")
-            else:
-                elem_types.add("any")
-        if len(elem_types) == 1:
-            return elem_types.pop()
-        return "any"
-    return None
+def resolve_annotation(annotation):
+    args = get_args(annotation) if get_origin(annotation) in (Union, types.UnionType) else ()
+    if args:
+        for scalar in (str, int, float, bool):
+            if scalar in args:
+                return scalar, None
+        annotation = next((arg for arg in args if arg is not type(None)), annotation)
+
+    if annotation is not Image.Image and not is_sequence_of(annotation, Image.Image):
+        return annotation, None
+    if Image.Image in args and any(is_sequence_of(arg, Image.Image) for arg in args):
+        return annotation, "single_or_list"
+    return annotation, "single" if annotation is Image.Image else "list"
 
 
-def _list_annotation(annotation):
-    inner = _unwrap_union(annotation)
-    origin = get_origin(inner)
-    if origin is not list and inner is not list:
-        return None
-    args = get_args(inner)
-    if not args:
-        return "any"
-    a = args[0]
-    if a is int:
-        return "int"
-    if a is float:
-        return "float"
-    if a is str:
-        return "str"
-    return "any"
-
-
-def _input_for(name, annotation, default):
-    if name == "value_controller_inputs":
-        return ("*", {})
-    if get_origin(annotation) is Literal:
-        values = [str(v) for v in get_args(annotation)]
-        default_val = default if default is not inspect.Parameter.empty else values[0]
-        return (values, {"default": str(default_val) if default_val is not None else values[0]})
-
-    annotation = _unwrap_union(annotation)
-
-    if annotation is inspect.Parameter.empty:
-        return _infer_from_default(name, default)
-    if annotation is str:
-        value = "" if (default is inspect.Parameter.empty or default is None) else str(default)
-        return ("STRING", {"default": value, "multiline": name in _MULTILINE_STRING_NAMES})
-    if annotation is bool:
-        return ("BOOLEAN", {"default": False if (default is inspect.Parameter.empty or default is None) else default})
-    if annotation is int:
-        return ("INT", _int_options(name, default))
-    if annotation is float:
-        return ("FLOAT", _float_options(name, default))
-    if _is_image(annotation):
-        return ("IMAGE", {})
-
-    tuple_elem = _tuple_annotation(annotation)
-    if tuple_elem is not None:
-        if default is not inspect.Parameter.empty and default is not None:
-            default_str = ",".join(str(v) for v in default) if isinstance(default, (tuple, list)) else str(default)
-        else:
-            default_str = ""
-        return ("STRING", {"default": default_str, "multiline": False})
-
-    list_elem = _list_annotation(annotation)
-    if list_elem is not None and list_elem in ("str", "int", "float"):
-        if default is not inspect.Parameter.empty and default is not None:
-            if list_elem == "str":
-                default_str = "\n".join(str(v) for v in default) if isinstance(default, (list, tuple)) else str(default)
-            else:
-                default_str = ",".join(str(v) for v in default) if isinstance(default, (list, tuple)) else str(default)
-        else:
-            default_str = ""
-        return ("STRING", {"default": default_str, "multiline": list_elem == "str"})
-
-    if list_elem == "any":
-        inner = _unwrap_union(annotation)
-        inner_args = get_args(inner)
-        if inner_args:
-            elem = inner_args[0]
-            if get_origin(elem) is tuple or elem is tuple:
-                default_str = "" if (default is inspect.Parameter.empty or default is None) else str(default)
-                return ("STRING", {"default": default_str, "multiline": True})
-        if inner is list:
-            default_str = "" if (default is inspect.Parameter.empty or default is None) else str(default)
-            return ("STRING", {"default": default_str, "multiline": True})
-        return ("*", {})
-    return ("*", {})
-
-
-def _infer_from_default(name, default):
-    if default is inspect.Parameter.empty:
-        return ("STRING", {"default": "", "multiline": name in _MULTILINE_STRING_NAMES})
-    if isinstance(default, bool):
-        return ("BOOLEAN", {"default": default})
-    if isinstance(default, int):
-        return ("INT", _int_options(name, default))
-    if isinstance(default, float):
-        return ("FLOAT", _float_options(name, default))
-    if isinstance(default, str):
-        return ("STRING", {"default": default, "multiline": name in _MULTILINE_STRING_NAMES})
-    return ("*", {})
-
-
-def _safe_default(default, fallback):
-    if default is inspect.Parameter.empty or default is None:
-        return fallback
-    return default
+def sequence_type(annotation):
+    """Return the container and its common element type, if known."""
+    container = get_origin(annotation) or annotation
+    if container not in (list, tuple):
+        return None, None
+    args = get_args(annotation)
+    if not args or (container is tuple and any(arg is not args[0] for arg in args)):
+        return container, None
+    return container, args[0]
 
 
 def _int_options(name, default):
-    d = _safe_default(default, 0)
-    options = {"default": d, "min": 0, "max": 2**32 - 1, "step": 1}
+    maximum = {"num_frames": 1000, "num_inference_steps": 200}
+    options = {"default": default, "min": 0, "max": 2**32 - 1, "step": 1}
     if name in ("width", "height"):
-        options.update({"min": 64, "max": 4096, "default": _safe_default(default, 1024)})
-    elif name == "num_frames":
-        options.update({"min": 1, "max": 1000})
-    elif name == "num_inference_steps":
-        options.update({"min": 1, "max": 200})
+        options.update(min=64, max=4096)
+    elif name in maximum:
+        options.update(min=1, max=maximum[name])
     elif name == "seed":
         options["control_after_generate"] = True
     return options
 
 
-def _float_options(name, default):
-    d = _safe_default(default, 0.0)
-    options = {"default": d, "min": 0.0, "max": 10000.0, "step": 0.1}
-    if name in {"wantodance_fps", "max_audio_duration"}:
-        options["max"] = 10000.0
-        options["step"] = 1.0
-    return options
+def literal_none_option(annotation):
+    """Use a distinct label even when "None" is itself a valid string choice."""
+    label = "None"
+    while label in get_args(annotation):
+        label = f"({label})"
+    return label
+
+
+def _input_for(name, annotation, default):
+    empty = inspect.Parameter.empty
+    missing = default is empty or default is None
+    if name == "value_controller_inputs":
+        return ("*", {})
+    if get_origin(annotation) is Literal:
+        choices = [str(v) for v in get_args(annotation)]
+        if default is None:
+            label = literal_none_option(annotation)
+            return ([*choices, label], {"default": label})
+        return (choices, {"default": choices[0] if default is empty else str(default)})
+
+    inner, image_kind = resolve_annotation(annotation)
+    if image_kind:
+        return ("IMAGE", {})
+    if inner is empty:
+        inner = str if default is empty else next(
+            (t for t in (bool, int, float, str) if isinstance(default, t)), None
+        )
+
+    if inner is str:
+        return ("STRING", {"default": "" if missing else str(default), "multiline": name in _MULTILINE_STRING_NAMES})
+    if inner is bool:
+        return ("BOOLEAN", {"default": False if missing else default})
+    if inner is int:
+        fallback = 1024 if name in ("width", "height") else 0
+        return ("INT", _int_options(name, fallback if missing else default))
+    if inner is float:
+        step = 1.0 if name in ("wantodance_fps", "max_audio_duration") else 0.1
+        return ("FLOAT", {"default": 0.0 if missing else default, "min": 0.0, "max": 10000.0, "step": step})
+
+    container, element = sequence_type(inner)
+    value = "" if missing else default
+    if container is tuple or (container is list and element in (int, float, str)):
+        multiline = container is list and element is str
+        if isinstance(value, (list, tuple)):
+            value = ("\n" if multiline else ",").join(map(str, value))
+        return ("STRING", {"default": str(value), "multiline": multiline})
+    if inner is list or (container is list and (element is tuple or get_origin(element) is tuple)):
+        return ("STRING", {"default": str(value), "multiline": True})
+    return ("*", {})
 
 
 def parse_call_signature(pipeline_class, pipeline_type):
-    sig_params = {}
+    required = {}
+    optional = {}
     for name, parameter in inspect.signature(pipeline_class.__call__).parameters.items():
         if name in _EXCLUDED or parameter.kind in (parameter.VAR_POSITIONAL, parameter.VAR_KEYWORD):
             continue
-        sig_params[name] = parameter
 
-    required = {}
-    optional = {}
-    for name, parameter in sig_params.items():
         spec = _input_for(name, parameter.annotation, parameter.default)
-        if name in _REQUIRED_INPUTS:
+        if name in PRIMARY_INPUT_NAMES:
             required[name] = spec
-        else:
-            optional[name] = spec
-
-    for name, parameter in sig_params.items():
-        if name in _REQUIRED_INPUTS or parameter.default is not None:
             continue
-        spec = optional.get(name)
-        if not isinstance(spec, tuple) or len(spec) < 2:
-            continue
-        spec_type = spec[0]
-        if isinstance(spec_type, str) and spec_type in ("INT", "FLOAT", "STRING", "BOOLEAN"):
-            opts = dict(spec[1])
-            opts["forceInput"] = True
-            optional[name] = (spec_type, opts)
 
-    ordered_required = {}
-    for name in _REQUIRED_INPUTS:
-        if name in required:
-            ordered_required[name] = required[name]
-    required = ordered_required
+        widget, options = spec
+        if parameter.default is None and widget in ("INT", "FLOAT", "STRING", "BOOLEAN"):
+            options["forceInput"] = True
+        optional[name] = spec
 
-    return required, optional
+    return {name: required[name] for name in PRIMARY_INPUT_NAMES if name in required}, optional
