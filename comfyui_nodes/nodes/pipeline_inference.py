@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from PIL import Image
 from ..pipeline_registry import PIPELINE_REGISTRY, get_pipeline_class
-from ..signature_parser import parse_call_signature, _is_image, _is_image_list, _tuple_annotation, _list_annotation, _REQUIRED_INPUTS
+from ..signature_parser import parse_call_signature, _image_input_kind, _tuple_annotation, _list_annotation, _REQUIRED_INPUTS
 from ..type_defs import PIPE
 
 
@@ -131,10 +131,16 @@ def _convert_param(name, value, annotation):
 
     if _is_reference_list(annotation):
         return _to_reference_list(value)
-    if _is_image_list(annotation):
-        return _to_pil_list(value)
-    if annotation is Image.Image:
+    image_kind = _image_input_kind(annotation)
+    if image_kind == "single":
         return _to_pil(value)
+    if image_kind == "list":
+        return _to_pil_list(value)
+    if image_kind == "single_or_list":
+        images = _to_pil_list(value)
+        if not images:
+            raise ValueError(f"{name} received an empty image batch")
+        return images[0] if len(images) == 1 else images
 
     tuple_elem = _tuple_annotation(annotation)
     if tuple_elem is not None:
@@ -145,18 +151,6 @@ def _convert_param(name, value, annotation):
         return _parse_list(value, list_elem)
 
     return value
-
-
-def _parameter_needs_conversion(annotation):
-    if _is_image(annotation):
-        return True
-    if _is_reference_list(annotation):
-        return True
-    if _tuple_annotation(annotation) is not None:
-        return True
-    if _list_annotation(annotation) is not None:
-        return True
-    return False
 
 
 def _to_image(value):
@@ -243,11 +237,7 @@ def generate_inference_nodes(pipeline_registry=PIPELINE_REGISTRY):
                     continue
                 if value is None:
                     continue
-                annotation = sig_params[name].annotation
-                if _parameter_needs_conversion(annotation):
-                    call_kwargs[name] = _convert_param(name, value, annotation)
-                else:
-                    call_kwargs[name] = value
+                call_kwargs[name] = _convert_param(name, value, sig_params[name].annotation)
 
             result = pipe(**call_kwargs)
             sample_rate = _resolve_audio_sample_rate(pipe, _meta)

@@ -29,16 +29,6 @@ _REQUIRED_INPUTS = [
 _MULTILINE_STRING_NAMES = {"prompt", "negative_prompt", "lyrics"}
 
 
-def _is_image(annotation):
-    if annotation is Image.Image:
-        return True
-    origin = get_origin(annotation)
-    if origin in (list, tuple):
-        args = get_args(annotation)
-        return len(args) == 1 and args[0] is Image.Image
-    return False
-
-
 def _is_image_list(annotation):
     origin = get_origin(annotation)
     if origin in (list, tuple):
@@ -58,6 +48,18 @@ def _unwrap_union(annotation):
         if priority in non_none:
             return priority
     return non_none[0]
+
+
+def _image_input_kind(annotation) -> Literal["single", "list", "single_or_list"] | None:
+    """Keep both image forms when a pipeline accepts a single image or a batch."""
+    inner = _unwrap_union(annotation)
+    if inner is not Image.Image and not _is_image_list(inner):
+        return None
+    if get_origin(annotation) in (Union, types.UnionType):
+        args = get_args(annotation)
+        if Image.Image in args and any(_is_image_list(arg) for arg in args):
+            return "single_or_list"
+    return "single" if inner is Image.Image else "list"
 
 
 def _tuple_annotation(annotation):
@@ -109,6 +111,9 @@ def _input_for(name, annotation, default):
         default_val = default if default is not inspect.Parameter.empty else values[0]
         return (values, {"default": str(default_val) if default_val is not None else values[0]})
 
+    if _image_input_kind(annotation):
+        return ("IMAGE", {})
+
     annotation = _unwrap_union(annotation)
 
     if annotation is inspect.Parameter.empty:
@@ -122,8 +127,6 @@ def _input_for(name, annotation, default):
         return ("INT", _int_options(name, default))
     if annotation is float:
         return ("FLOAT", _float_options(name, default))
-    if _is_image(annotation):
-        return ("IMAGE", {})
 
     tuple_elem = _tuple_annotation(annotation)
     if tuple_elem is not None:
