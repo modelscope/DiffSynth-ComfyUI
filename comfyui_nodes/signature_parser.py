@@ -185,9 +185,9 @@ def _int_options(name, default):
     if name in ("width", "height"):
         options.update({"min": 64, "max": 4096, "default": _safe_default(default, 1024)})
     elif name == "num_frames":
-        options.update({"min": 1, "max": 1000, "default": _safe_default(default, 81)})
+        options.update({"min": 1, "max": 1000})
     elif name == "num_inference_steps":
-        options.update({"min": 1, "max": 200, "default": _safe_default(default, 30)})
+        options.update({"min": 1, "max": 200})
     elif name == "seed":
         options["control_after_generate"] = True
     return options

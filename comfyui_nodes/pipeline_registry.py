@@ -69,7 +69,7 @@ def get_from_pretrained_extra_params(type_name):
     vram_limit.  Type strings are: "MODEL_CONFIG", "BOOLEAN", "FLOAT", "STRING".
     """
     sig = get_from_pretrained_signature(type_name)
-    common = {"self", "cls", "torch_dtype", "device", "model_configs", "vram_limit"}
+    common = {"self", "cls", "torch_dtype", "device", "model_configs", "vram_limit", "parallel_config"}
     result = []
     for name, param in sig.parameters.items():
         if name in common:
