@@ -258,17 +258,11 @@
       "properties": {"Node name for S&R": "DiffSynthMiniMaxH3ImageInference"},
       "widgets_values": [
         "Change the color of the tomato in <Picture 1> to green.",
-        43,
+        42,
         "fixed",
         6,
         4096,
-        4096,
-        "",
-        1.0,
-        4096,
-        4194304,
-        true,
-        true
+        4096
       ]
     },
     {
